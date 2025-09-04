@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Galería fotográfica accesible</title>
+  <meta name="description" content="Galería de fotos accesible con soporte de ratón y teclado. Incluye listeners para mouseover, mouseleave, focus, blur y un onload que añade tabindex automáticamente." />
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #fff; color: #111; }
+    header, footer { padding: 1rem; background: #f5f5f5; text-align: center; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; padding: 1rem; }
+    figure { margin: 0; border: 2px solid transparent; border-radius: 12px; overflow: hidden; background: #fafafa; transition: transform .2s, box-shadow .2s, border-color .2s; }
+    figure.is-active { border-color: #1a73e8; box-shadow: 0 4px 12px rgba(0,0,0,.2); transform: translateY(-3px); }
+    figure img { width: 100%; height: 200px; object-fit: cover; display: block; }
+    figcaption { padding: 0.5rem; background: #fff; text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Galería fotográfica accesible</h1>
+    <p>Prueba con ratón (mouseover/mouseleave) y teclado (Tab, Enter o Espacio)</p>
+  </header>
+  <main>
+    <div id="galeria" class="gallery">
+      <figure><img src="https://picsum.photos/id/1018/800/600" alt="Paisaje montañoso con lago"><figcaption>Paisaje montañoso</figcaption></figure>
+      <figure><img src="https://picsum.photos/id/1025/800/600" alt="Primer plano de un perro husky"><figcaption>Husky siberiano</figcaption></figure>
+      <figure><img src="https://picsum.photos/id/1039/800/600" alt="Bosque iluminado por el sol"><figcaption>Bosque al amanecer</figcaption></figure>
+      <figure><img src="https://picsum.photos/id/1040/800/600" alt="Ciudad con rascacielos al atardecer"><figcaption>Ciudad al atardecer</figcaption></figure>
+      <figure><img src="https://picsum.photos/id/1056/800/600" alt="Olas rompiendo en la playa"><figcaption>Playa y olas</figcaption></figure>
+      <figure><img src="https://picsum.photos/id/1062/800/600" alt="Camino rural entre campos verdes"><figcaption>Camino rural</figcaption></figure>
+    </div>
+  </main>
+  <footer>
+    <p>Galería accesible — Validar con W3C, WAVE y axe</p>
+  </footer>
+  <script>
+    function makeInteractive(fig) {
+      function highlight() { fig.classList.add('is-active'); }
+      function unhighlight() { fig.classList.remove('is-active'); }
+      fig.addEventListener('mouseover', highlight);
+      fig.addEventListener('mouseleave', unhighlight);
+      fig.addEventListener('focus', highlight);
+      fig.addEventListener('blur', unhighlight);
+      fig.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          fig.classList.toggle('is-active');
+        }
+      });
+    }
+
+    function addTabindexToFigures() {
+      const figures = document.querySelectorAll('#galeria figure');
+      for (let i = 0; i < figures.length; i++) {
+        figures[i].tabIndex = 0;
+        makeInteractive(figures[i]);
+      }
+      console.log('onload disparado: tabindex añadido a', figures.length, 'figuras');
+    }
+
+    window.addEventListener('load', addTabindexToFigures);
+  </script>
+</body>
+</html>
